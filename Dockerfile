@@ -26,7 +26,8 @@ RUN mkdir -p $FOAM_INST_DIR && cd $FOAM_INST_DIR \
     && git clone --depth 1 https://github.com/OpenFOAM/ThirdParty-2.1.x.git \
     && cd OpenFOAM-2.1.x \
     # --- ARM64: treat aarch64 as linux64 and drop the x86-only -m64 flag
-    && sed -i 's/x86_64)/x86_64|aarch64)/' etc/settings.sh \
+    && sed -i 's/x86_64)/x86_64|aarch64)/' etc/config/settings.sh \
+    && sed -i "s/'-m64 -fPIC'/'-fPIC'/; s/'-m64'/''/" etc/config/settings.sh \
     && grep -rl -- '-m64' wmake/rules/linux64Gcc47 | xargs sed -i 's/-m64//g' \
     # --- pick gcc-4.7
     && sed -i 's/gcc/gcc-4.7/' wmake/rules/linux64Gcc47/c \
