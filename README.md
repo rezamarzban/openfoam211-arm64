@@ -8,13 +8,13 @@ trimmed: no ParaView/Qt, no PyFoam, no scotch; aarch64 patches for `etc/settings
 
 ## Build
 Actions tab -> `build-openfoam211-arm64` -> Run workflow.
-The image is pushed to `ghcr.io/<your-username>/openfoam211:latest`
+The image is pushed to `ghcr.io/rezamarzban/openfoam211:latest`
 (set the package to Public in Package settings).
 
 ## Use
 ```
-podman pull ghcr.io/<your-username>/openfoam211:latest
-podman run -it --rm -v $HOME/work:/work ghcr.io/<your-username>/openfoam211:latest
+podman pull ghcr.io/rezamarzban/openfoam211:latest
+podman run -it --rm -v $HOME/work:/work ghcr.io/rezamarzban/openfoam211:latest
 ```
 
 ## Status
